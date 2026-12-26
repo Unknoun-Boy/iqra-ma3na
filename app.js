@@ -14,7 +14,17 @@ const categories = [
     { folder: 'science', label: 'علوم وتقنية', countId: 'count-science' },
     { folder: 'self-development', label: 'تطوير الذات', countId: 'count-self-development' },
     { folder: 'philosophy', label: 'فلسفة وفكر', countId: 'count-philosophy' },
-    { folder: 'language', label: 'لغات', countId: 'count-language' }
+    { folder: 'language', label: 'لغات', countId: 'count-language' },
+    { folder: 'psychology', label: 'علم النفس', countId: 'count-psychology' },
+    { folder: 'business', label: 'إدارة واقتصاد', countId: 'count-business' },
+    { folder: 'medicine', label: 'طب وصحة', countId: 'count-medicine' },
+    { folder: 'law', label: 'قانون وحقوق', countId: 'count-law' },
+    { folder: 'politics', label: 'سياسة ومجتمع', countId: 'count-politics' },
+    { folder: 'geography', label: 'جغرافيا ورحلات', countId: 'count-geography' },
+    { folder: 'biography', label: 'سير وتراجم', countId: 'count-biography' },
+    { folder: 'poetry', label: 'شعر وأدب', countId: 'count-poetry' },
+    { folder: 'children', label: 'كتب الأطفال', countId: 'count-children' },
+    { folder: 'programming', label: 'برمجة وحاسوب', countId: 'count-programming' }
 ];
 
 const elements = {
