@@ -23,15 +23,20 @@
                 </span>
             </a>
 
-            <button
-                type="button"
-                id="theme-toggle"
-                class="icon-btn"
-                aria-label="تبديل الوضع الليلي"
-                title="تبديل الوضع الليلي"
-            >
-                <span id="theme-icon" aria-hidden="true">☾</span>
-            </button>
+            <div class="topbar-actions">
+                <button type="button" id="open-categories" class="btn btn-ghost btn-sm">
+                    الأقسام <span class="badge-mini" id="categories-total">0</span>
+                </button>
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="icon-btn"
+                    aria-label="تبديل الوضع الليلي"
+                    title="تبديل الوضع الليلي"
+                >
+                    <span id="theme-icon" aria-hidden="true">☾</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -46,76 +51,12 @@
                     type="search"
                     id="search-input"
                     class="search-input"
-                    placeholder="ابحث عن كتاب... (اضغط /)"
+                    placeholder="ابحث عن كتاب أو قسم... (اضغط /)"
                     autocomplete="off"
                 >
             </div>
 
-            <div class="filters" id="category-filters" role="tablist" aria-label="أقسام الكتب">
-                <button type="button" class="pill active" data-category="الكل" role="tab" aria-selected="true">
-                    الكل <span class="pill-count" id="count-all">0</span>
-                </button>
-                <button type="button" class="pill" data-category="عام" role="tab" aria-selected="false">
-                    عام <span class="pill-count" id="count-general">0</span>
-                </button>
-                <button type="button" class="pill" data-category="إسلامي" role="tab" aria-selected="false">
-                    إسلامي <span class="pill-count" id="count-islamic">0</span>
-                </button>
-                <button type="button" class="pill" data-category="تعليمي" role="tab" aria-selected="false">
-                    تعليمي <span class="pill-count" id="count-educational">0</span>
-                </button>
-                <button type="button" class="pill" data-category="أدبي" role="tab" aria-selected="false">
-                    أدبي <span class="pill-count" id="count-literary">0</span>
-                </button>
-                <button type="button" class="pill" data-category="روايات" role="tab" aria-selected="false">
-                    روايات <span class="pill-count" id="count-novels">0</span>
-                </button>
-                <button type="button" class="pill" data-category="تاريخ" role="tab" aria-selected="false">
-                    تاريخ <span class="pill-count" id="count-history">0</span>
-                </button>
-                <button type="button" class="pill" data-category="علوم وتقنية" role="tab" aria-selected="false">
-                    علوم وتقنية <span class="pill-count" id="count-science">0</span>
-                </button>
-                <button type="button" class="pill" data-category="تطوير الذات" role="tab" aria-selected="false">
-                    تطوير الذات <span class="pill-count" id="count-self-development">0</span>
-                </button>
-                <button type="button" class="pill" data-category="فلسفة وفكر" role="tab" aria-selected="false">
-                    فلسفة وفكر <span class="pill-count" id="count-philosophy">0</span>
-                </button>
-                <button type="button" class="pill" data-category="لغات" role="tab" aria-selected="false">
-                    لغات <span class="pill-count" id="count-language">0</span>
-                </button>
-                <button type="button" class="pill" data-category="علم النفس" role="tab" aria-selected="false">
-                    علم النفس <span class="pill-count" id="count-psychology">0</span>
-                </button>
-                <button type="button" class="pill" data-category="إدارة واقتصاد" role="tab" aria-selected="false">
-                    إدارة واقتصاد <span class="pill-count" id="count-business">0</span>
-                </button>
-                <button type="button" class="pill" data-category="طب وصحة" role="tab" aria-selected="false">
-                    طب وصحة <span class="pill-count" id="count-medicine">0</span>
-                </button>
-                <button type="button" class="pill" data-category="قانون وحقوق" role="tab" aria-selected="false">
-                    قانون وحقوق <span class="pill-count" id="count-law">0</span>
-                </button>
-                <button type="button" class="pill" data-category="سياسة ومجتمع" role="tab" aria-selected="false">
-                    سياسة ومجتمع <span class="pill-count" id="count-politics">0</span>
-                </button>
-                <button type="button" class="pill" data-category="جغرافيا ورحلات" role="tab" aria-selected="false">
-                    جغرافيا ورحلات <span class="pill-count" id="count-geography">0</span>
-                </button>
-                <button type="button" class="pill" data-category="سير وتراجم" role="tab" aria-selected="false">
-                    سير وتراجم <span class="pill-count" id="count-biography">0</span>
-                </button>
-                <button type="button" class="pill" data-category="شعر وأدب" role="tab" aria-selected="false">
-                    شعر وأدب <span class="pill-count" id="count-poetry">0</span>
-                </button>
-                <button type="button" class="pill" data-category="كتب الأطفال" role="tab" aria-selected="false">
-                    كتب الأطفال <span class="pill-count" id="count-children">0</span>
-                </button>
-                <button type="button" class="pill" data-category="برمجة وحاسوب" role="tab" aria-selected="false">
-                    برمجة وحاسوب <span class="pill-count" id="count-programming">0</span>
-                </button>
-            </div>
+            <div class="filters" id="category-filters" role="tablist" aria-label="أقسام الكتب"></div>
         </section>
 
         <section class="library" aria-live="polite">
@@ -128,7 +69,7 @@
 
             <div id="empty-state" class="state empty-state" hidden>
                 <h2 id="empty-title">لا توجد كتب بعد</h2>
-                <p id="empty-text">ارفع ملفات PDF داخل مجلدات <code>books/general</code> أو <code>books/educational</code> أو <code>books/literary</code> على GitHub لتظهر هنا تلقائياً.</p>
+                <p id="empty-text">ارفع ملفات PDF داخل أحد مجلدات <code>books/</code> على GitHub لتظهر هنا تلقائياً.</p>
             </div>
         </section>
     </main>
@@ -140,6 +81,28 @@
         </div>
     </footer>
 
+    <!-- Categories Browser Modal -->
+    <div id="categories-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="categories-modal-title">
+        <div class="modal-backdrop" data-close-categories></div>
+        <div class="modal-dialog modal-dialog-cats">
+            <div class="modal-header">
+                <h2 id="categories-modal-title" class="modal-title">جميع الأقسام</h2>
+                <button type="button" class="icon-btn" aria-label="إغلاق الأقسام" data-close-categories>✕</button>
+            </div>
+            <div class="cats-search-bar">
+                <input
+                    type="search"
+                    id="category-search"
+                    class="search-input search-input-sm"
+                    placeholder="ابحث في الأقسام..."
+                    autocomplete="off"
+                >
+            </div>
+            <div id="categories-groups" class="cats-body"></div>
+        </div>
+    </div>
+
+    <!-- PDF Preview Modal -->
     <div id="preview-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
         <div class="modal-backdrop" data-close-modal></div>
         <div class="modal-dialog">
@@ -155,6 +118,7 @@
         </div>
     </div>
 
+    <script src="categories.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
