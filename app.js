@@ -5,147 +5,232 @@ const repository = {
 };
 
 const categories = [
-    { folder: 'general', label: 'عام', stat: 'general' },
-    { folder: 'educational', label: 'تعليمي', stat: 'educational' },
-    { folder: 'literary', label: 'أدبي', stat: 'literary' }
+    { folder: 'general', label: 'عام', countId: 'count-general' },
+    { folder: 'educational', label: 'تعليمي', countId: 'count-educational' },
+    { folder: 'literary', label: 'أدبي', countId: 'count-literary' }
 ];
 
 const elements = {
+    totalBadge: document.getElementById('total-badge'),
+    themeToggle: document.getElementById('theme-toggle'),
+    themeIcon: document.getElementById('theme-icon'),
     search: document.getElementById('search-input'),
-    category: document.getElementById('category-filter'),
-    loading: document.getElementById('loading-message'),
+    filters: document.getElementById('category-filters'),
+    countAll: document.getElementById('count-all'),
+    loading: document.getElementById('loading-state'),
     grid: document.getElementById('books-grid'),
-    empty: document.getElementById('no-results'),
-    total: document.getElementById('total-books'),
-    general: document.getElementById('general-count'),
-    educational: document.getElementById('educational-count'),
-    literary: document.getElementById('literary-count')
+    empty: document.getElementById('empty-state'),
+    emptyTitle: document.getElementById('empty-title'),
+    emptyText: document.getElementById('empty-text'),
+    modal: document.getElementById('preview-modal'),
+    previewTitle: document.getElementById('preview-title'),
+    previewOpen: document.getElementById('preview-open'),
+    previewDownload: document.getElementById('preview-download'),
+    previewFrame: document.getElementById('preview-frame')
 };
 
 let books = [];
+let selectedCategory = 'الكل';
+
+function initTheme() {
+    const saved = localStorage.getItem('iqra-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    elements.themeIcon.textContent = theme === 'dark' ? '☀' : '☾';
+    localStorage.setItem('iqra-theme', theme);
+}
 
 function getApiUrl(folder) {
     return `https://api.github.com/repos/${repository.owner}/${repository.name}/contents/books/${folder}?ref=${repository.branch}`;
 }
 
-function getFilteredBooks() {
-    const searchTerm = elements.search.value.trim().toLocaleLowerCase('ar');
-    const selectedCategory = elements.category.value;
+function getTitle(fileName) {
+    return fileName.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim();
+}
 
+function getFilteredBooks() {
+    const term = elements.search.value.trim().toLocaleLowerCase('ar');
     return books.filter((book) => {
-        const title = book.title.toLocaleLowerCase('ar');
-        const matchesSearch = title.includes(searchTerm);
+        const matchesSearch = !term || book.title.toLocaleLowerCase('ar').includes(term);
         const matchesCategory = selectedCategory === 'الكل' || book.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
 }
 
-function getTitle(fileName) {
-    return fileName.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ');
+function updateCounts() {
+    elements.countAll.textContent = books.length;
+    elements.totalBadge.textContent =
+        books.length === 0
+            ? 'جاهزة لإضافة الكتب'
+            : `${books.length} ${books.length === 1 ? 'كتاب' : 'كتب'}`;
+
+    for (const category of categories) {
+        const count = books.filter((b) => b.category === category.label).length;
+        const el = document.getElementById(category.countId);
+        if (el) el.textContent = count;
+    }
+}
+
+function openPreview(book) {
+    elements.previewTitle.textContent = book.title;
+    elements.previewOpen.href = book.url;
+    elements.previewDownload.href = book.url;
+    elements.previewDownload.download = `${book.title}.pdf`;
+    elements.previewFrame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(book.url)}`;
+    elements.modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closePreview() {
+    elements.modal.hidden = true;
+    elements.previewFrame.src = '';
+    document.body.style.overflow = '';
 }
 
 function createBookCard(book) {
     const card = document.createElement('article');
     card.className = 'book-card';
 
-    const content = document.createElement('div');
-    content.className = 'book-content';
+    const header = document.createElement('div');
+
+    const top = document.createElement('div');
+    top.className = 'book-top';
+
+    const badge = document.createElement('span');
+    badge.className = 'book-badge';
+    badge.textContent = book.category;
+
+    const ext = document.createElement('span');
+    ext.className = 'book-ext';
+    ext.textContent = 'PDF';
+
+    top.append(badge, ext);
 
     const title = document.createElement('h2');
     title.className = 'book-title';
     title.textContent = book.title;
 
-    const category = document.createElement('span');
-    category.className = 'book-category';
-    category.textContent = book.category;
-
-    content.append(title, category);
+    header.append(top, title);
 
     const actions = document.createElement('div');
     actions.className = 'book-actions';
-    actions.append(
-        createBookLink(book.url, '📖 قراءة', 'btn btn-read'),
-        createBookLink(book.url, '⬇️ تحميل', 'btn btn-download', book.title)
-    );
 
-    card.append(content, actions);
+    const readBtn = document.createElement('button');
+    readBtn.type = 'button';
+    readBtn.className = 'btn btn-primary';
+    readBtn.textContent = 'قراءة';
+    readBtn.addEventListener('click', () => openPreview(book));
+
+    const downloadLink = document.createElement('a');
+    downloadLink.className = 'btn btn-ghost';
+    downloadLink.href = book.url;
+    downloadLink.target = '_blank';
+    downloadLink.rel = 'noopener noreferrer';
+    downloadLink.download = `${book.title}.pdf`;
+    downloadLink.textContent = 'تحميل';
+
+    actions.append(readBtn, downloadLink);
+    card.append(header, actions);
     return card;
 }
 
-function createBookLink(url, label, className, downloadName) {
-    const link = document.createElement('a');
-    link.className = className;
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = label;
-
-    if (downloadName) {
-        link.download = downloadName;
-    }
-
-    return link;
-}
-
-function updateStats() {
-    const counts = books.reduce((result, book) => {
-        result.total += 1;
-        const category = categories.find((item) => item.label === book.category);
-        if (category) {
-            result[category.stat] += 1;
-        }
-        return result;
-    }, { total: 0, general: 0, educational: 0, literary: 0 });
-
-    elements.total.textContent = counts.total;
-    elements.general.textContent = counts.general;
-    elements.educational.textContent = counts.educational;
-    elements.literary.textContent = counts.literary;
-}
-
 function renderBooks() {
-    const filteredBooks = getFilteredBooks();
-    elements.grid.replaceChildren(...filteredBooks.map(createBookCard));
-    elements.grid.hidden = filteredBooks.length === 0;
-    elements.empty.hidden = filteredBooks.length !== 0;
+    const filtered = getFilteredBooks();
+    elements.grid.replaceChildren(...filtered.map(createBookCard));
+
+    const hasBooks = filtered.length > 0;
+    elements.grid.hidden = !hasBooks;
+    elements.empty.hidden = hasBooks;
+
+    if (!hasBooks && books.length > 0) {
+        elements.emptyTitle.textContent = 'لا توجد نتائج مطابقة';
+        elements.emptyText.textContent = 'جرّب كلمة بحث مختلفة أو اختر قسماً آخر.';
+    } else if (!hasBooks) {
+        elements.emptyTitle.textContent = 'لا توجد كتب بعد';
+        elements.emptyText.innerHTML =
+            'ارفع ملفات PDF داخل مجلدات <code>books/general</code> أو <code>books/educational</code> أو <code>books/literary</code> على GitHub لتظهر هنا تلقائياً.';
+    }
 }
 
 async function loadBooks() {
     elements.loading.hidden = false;
+    elements.grid.hidden = true;
     elements.empty.hidden = true;
 
     try {
-        const responses = await Promise.all(categories.map(async (category) => {
-            const response = await fetch(getApiUrl(category.folder));
-            if (!response.ok) {
-                throw new Error(`GitHub returned ${response.status}`);
-            }
+        const results = await Promise.all(
+            categories.map(async (category) => {
+                const response = await fetch(getApiUrl(category.folder));
+                if (!response.ok) {
+                    throw new Error(`GitHub API ${response.status}`);
+                }
+                const files = await response.json();
+                return files
+                    .filter((file) => file.type === 'file' && /\.pdf$/i.test(file.name))
+                    .map((file) => ({
+                        title: getTitle(file.name),
+                        category: category.label,
+                        url: file.download_url
+                    }));
+            })
+        );
 
-            const files = await response.json();
-            return files
-                .filter((file) => file.type === 'file' && /\.pdf$/i.test(file.name))
-                .map((file) => ({
-                    title: getTitle(file.name),
-                    category: category.label,
-                    url: file.download_url
-                }));
-        }));
-
-        books = responses.flat();
-        books.sort((first, second) => first.title.localeCompare(second.title, 'ar'));
-        updateStats();
+        books = results.flat().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+        updateCounts();
         renderBooks();
     } catch (error) {
-        console.error('Unable to load books from GitHub:', error);
-        elements.empty.querySelector('h3').textContent = 'تعذر تحميل الكتب';
-        elements.empty.querySelector('p').textContent =
-            'تحقق من اتصال الإنترنت وحاول تحديث الصفحة.';
+        console.error('Failed to load books:', error);
+        elements.totalBadge.textContent = 'تعذر الاتصال';
+        elements.emptyTitle.textContent = 'تعذر تحميل الكتب';
+        elements.emptyText.textContent = 'تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.';
         elements.empty.hidden = false;
     } finally {
         elements.loading.hidden = true;
     }
 }
 
+elements.themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
 elements.search.addEventListener('input', renderBooks);
-elements.category.addEventListener('change', renderBooks);
+
+elements.filters.addEventListener('click', (event) => {
+    const pill = event.target.closest('.pill');
+    if (!pill) return;
+
+    selectedCategory = pill.dataset.category;
+    for (const btn of elements.filters.querySelectorAll('.pill')) {
+        const isActive = btn === pill;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+    }
+    renderBooks();
+});
+
+elements.modal.addEventListener('click', (event) => {
+    if (event.target.hasAttribute('data-close-modal')) {
+        closePreview();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !elements.modal.hidden) {
+        closePreview();
+    } else if (
+        event.key === '/' &&
+        document.activeElement !== elements.search &&
+        elements.modal.hidden
+    ) {
+        event.preventDefault();
+        elements.search.focus();
+    }
+});
+
+initTheme();
 loadBooks();

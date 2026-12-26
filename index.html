@@ -3,82 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتبة إقرأ معنا - المكتبة الرقمية العربية</title>
+    <title>مكتبة إقرأ معنا</title>
+    <meta name="description" content="مكتبة رقمية عربية بسيطة وسريعة لقراءة وتحميل كتب PDF">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
-    <meta name="description" content="مكتبة رقمية عربية مجانية لقراءة وتحميل الكتب">
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
 </head>
 <body>
-    <!-- شريط العلوي -->
-    <header class="header">
-        <div class="container">
-            <h1 class="main-title">📚 مكتبة إقرأ معنا</h1>
-            <p class="subtitle">مكتبتك الرقمية المجانية للمعرفة والثقافة العربية</p>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="./" class="brand">
+                <span class="brand-mark" aria-hidden="true">إ</span>
+                <span class="brand-text">
+                    <strong>مكتبة إقرأ معنا</strong>
+                    <small id="total-badge">جاري التحميل...</small>
+                </span>
+            </a>
+
+            <button
+                type="button"
+                id="theme-toggle"
+                class="icon-btn"
+                aria-label="تبديل الوضع الليلي"
+                title="تبديل الوضع الليلي"
+            >
+                <span id="theme-icon" aria-hidden="true">☾</span>
+            </button>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="container">
-        <!-- شريط البحث والفلترة -->
-        <section class="search-section">
-            <div class="search-bar">
-                <input type="text" id="search-input" placeholder="🔍 ابحث في الكتب..." class="search-input">
-                <select id="category-filter" class="category-filter">
-                    <option value="الكل">جميع الأقسام</option>
-                    <option value="عام">عام</option>
-                    <option value="تعليمي">تعليمي</option>
-                    <option value="أدبي">أدبي</option>
-                </select>
+    <main class="container main">
+        <section class="toolbar" aria-label="البحث والتصنيف">
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="ابحث عن كتاب... (اضغط /)"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filters" id="category-filters" role="tablist" aria-label="أقسام الكتب">
+                <button type="button" class="pill active" data-category="الكل" role="tab" aria-selected="true">
+                    الكل <span class="pill-count" id="count-all">0</span>
+                </button>
+                <button type="button" class="pill" data-category="عام" role="tab" aria-selected="false">
+                    عام <span class="pill-count" id="count-general">0</span>
+                </button>
+                <button type="button" class="pill" data-category="تعليمي" role="tab" aria-selected="false">
+                    تعليمي <span class="pill-count" id="count-educational">0</span>
+                </button>
+                <button type="button" class="pill" data-category="أدبي" role="tab" aria-selected="false">
+                    أدبي <span class="pill-count" id="count-literary">0</span>
+                </button>
             </div>
         </section>
 
-        <!-- إحصائيات المكتبة -->
-        <section class="stats-section">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-number" id="total-books">0</span>
-                    <span class="stat-label">كتاب متاح</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number" id="general-count">0</span>
-                    <span class="stat-label">عام</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number" id="educational-count">0</span>
-                    <span class="stat-label">تعليمي</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number" id="literary-count">0</span>
-                    <span class="stat-label">أدبي</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- قائمة الكتب -->
-        <section class="books-section">
-            <div id="loading-message" class="loading-message">
-                جاري تحميل الكتب...
+        <section class="library" aria-live="polite">
+            <div id="loading-state" class="state">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>جاري تحميل الكتب...</p>
             </div>
 
-            <div id="books-grid" class="books-grid">
-                <!-- سيتم إدراج الكتب هنا بواسطة JavaScript -->
-            </div>
-            
-            <div id="no-results" class="empty-state" hidden>
-                <h3>📖 لم يتم العثور على نتائج</h3>
-                <p>جرب البحث بكلمات مختلفة أو اختر قسم آخر.</p>
+            <div id="books-grid" class="books-grid" hidden></div>
+
+            <div id="empty-state" class="state empty-state" hidden>
+                <h2 id="empty-title">لا توجد كتب بعد</h2>
+                <p id="empty-text">ارفع ملفات PDF داخل مجلدات <code>books/general</code> أو <code>books/educational</code> أو <code>books/literary</code> على GitHub لتظهر هنا تلقائياً.</p>
             </div>
         </section>
     </main>
 
-    <!-- تذييل الصفحة -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 مكتبة إقرأ معنا - جميع الحقوق محفوظة</p>
-            <p>مكتبة مجانية لنشر المعرفة والثقافة العربية</p>
+        <div class="container footer-inner">
+            <span>مكتبة إقرأ معنا &copy; 2026</span>
+            <a href="https://github.com/Unknoun-Boy/iqra-ma3na" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
     </footer>
+
+    <div id="preview-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="preview-title" class="modal-title">معاينة الكتاب</h2>
+                <div class="modal-actions">
+                    <a id="preview-open" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">فتح</a>
+                    <a id="preview-download" class="btn btn-primary btn-sm" href="#" download>تحميل</a>
+                    <button type="button" id="preview-close" class="icon-btn" aria-label="إغلاق المعاينة" data-close-modal>✕</button>
+                </div>
+            </div>
+            <iframe id="preview-frame" class="modal-frame" title="معاينة ملف PDF"></iframe>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
