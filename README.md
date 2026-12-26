@@ -5,20 +5,12 @@ https://unknoun-boy.github.io/iqra-ma3na/
 
 ## Setup
 
-This is a simple static website. Open `index.html` in a browser or deploy the
-project to any static host.
+This is a simple static website hosted on GitHub Pages. Open `index.html` in a
+browser or push changes to `main` to update the live site.
 
 ## Add a book
 
-Open `admin.html` on the deployed website. The admin page uses a GitHub
-personal access token for uploads and deletions. Create a fine-grained token
-for this repository with **Contents: Read and write**, then enter it on the
-admin page.
-
-The token is kept only for the current tab. It is removed when you log out or
-close the tab.
-
-The public library reads PDFs from these folders:
+Upload PDF files directly in GitHub into one of these folders:
 
 ```text
 books/general/
