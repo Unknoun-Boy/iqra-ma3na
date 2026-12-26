@@ -6,8 +6,15 @@ const repository = {
 
 const categories = [
     { folder: 'general', label: 'عام', countId: 'count-general' },
+    { folder: 'islamic', label: 'إسلامي', countId: 'count-islamic' },
     { folder: 'educational', label: 'تعليمي', countId: 'count-educational' },
-    { folder: 'literary', label: 'أدبي', countId: 'count-literary' }
+    { folder: 'literary', label: 'أدبي', countId: 'count-literary' },
+    { folder: 'novels', label: 'روايات', countId: 'count-novels' },
+    { folder: 'history', label: 'تاريخ', countId: 'count-history' },
+    { folder: 'science', label: 'علوم وتقنية', countId: 'count-science' },
+    { folder: 'self-development', label: 'تطوير الذات', countId: 'count-self-development' },
+    { folder: 'philosophy', label: 'فلسفة وفكر', countId: 'count-philosophy' },
+    { folder: 'language', label: 'لغات', countId: 'count-language' }
 ];
 
 const elements = {
@@ -152,7 +159,7 @@ function renderBooks() {
     } else if (!hasBooks) {
         elements.emptyTitle.textContent = 'لا توجد كتب بعد';
         elements.emptyText.innerHTML =
-            'ارفع ملفات PDF داخل مجلدات <code>books/general</code> أو <code>books/educational</code> أو <code>books/literary</code> على GitHub لتظهر هنا تلقائياً.';
+            'ارفع ملفات PDF داخل أحد مجلدات <code>books/</code> على GitHub لتظهر هنا تلقائياً.';
     }
 }
 
